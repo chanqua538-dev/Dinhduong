@@ -30738,6 +30738,7 @@ else document.addEventListener('DOMContentLoaded', init);
 <!-- V11_PLUGIN:v11-pwa-setup.js:START -->
 <script>
 /* ▼ packed from v11-pwa-setup.js */
+/* v11-pwa-setup.js — chèn trước </body> */
 (function () {
   'use strict';
 
@@ -30749,68 +30750,57 @@ else document.addEventListener('DOMContentLoaded', init);
   var head = document.head || document.getElementsByTagName('head')[0];
   if (!head) return;
 
-  // ---------- 1. Chèn thẻ vào <head> nếu chưa có ----------
-  function ensureLink(rel, href, extra) {
-    try {
-      var existing = head.querySelector('link[rel="' + rel + '"]');
-      if (existing) return existing;
-      var el = document.createElement('link');
-      el.setAttribute('rel', rel);
-      if (extra) {
-        Object.keys(extra).forEach(function (k) { el.setAttribute(k, extra[k]); });
+  // ---------- Tiện ích ----------
+  function hasLink(rel) {
+    return !!head.querySelector('link[rel="' + rel + '"]');
+  }
+
+  function hasMeta(name) {
+    return !!head.querySelector('meta[name="' + name + '"]');
+  }
+
+  function addLink(attrs) {
+    if (hasLink(attrs.rel)) return;
+    var el = document.createElement('link');
+    for (var k in attrs) {
+      if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+        el.setAttribute(k, attrs[k]);
       }
-      el.setAttribute('href', href);
-      head.appendChild(el);
-      return el;
-    } catch (e) {
-      return null;
     }
+    head.appendChild(el);
   }
 
-  function ensureMeta(name, content) {
-    try {
-      var existing = head.querySelector('meta[name="' + name + '"]');
-      if (existing) return existing;
-      var el = document.createElement('meta');
-      el.setAttribute('name', name);
-      el.setAttribute('content', content);
-      head.appendChild(el);
-      return el;
-    } catch (e) {
-      return null;
-    }
+  function addMeta(name, content) {
+    if (hasMeta(name)) return;
+    var el = document.createElement('meta');
+    el.setAttribute('name', name);
+    el.setAttribute('content', content);
+    head.appendChild(el);
   }
 
-  ensureLink('manifest', './manifest.json');
-  ensureMeta('theme-color', '#0f766e');
-  ensureMeta('mobile-web-app-capable', 'yes');
-  ensureMeta('apple-mobile-web-app-capable', 'yes');
-  ensureMeta('apple-mobile-web-app-status-bar-style', 'black-translucent');
-
-  // Icon SVG (chỉ thêm nếu chưa có link rel="icon" kiểu svg)
+  // ---------- 1. Chèn thẻ <head> ----------
   try {
-    var hasSvgIcon = head.querySelector('link[rel="icon"][type="image/svg+xml"]');
-    if (!hasSvgIcon) {
-      var icon = document.createElement('link');
-      icon.setAttribute('rel', 'icon');
-      icon.setAttribute('type', 'image/svg+xml');
-      icon.setAttribute('href', './icon.svg');
-      head.appendChild(icon);
-    }
-  } catch (e) { /* bỏ qua */ }
+    addLink({ rel: 'manifest', href: './manifest.json' });
+    addMeta('theme-color', '#0f766e');
+    addMeta('mobile-web-app-capable', 'yes');
+    addMeta('apple-mobile-web-app-capable', 'yes');
+    addMeta('apple-mobile-web-app-status-bar-style', 'black-translucent');
+    addLink({ rel: 'icon', type: 'image/svg+xml', href: './icon.svg' });
+    addLink({ rel: 'apple-touch-icon', href: './icon.svg' });
+  } catch (e) {
+    try { console.warn('[v11-pwa-setup] Không thể chèn thẻ head:', e); } catch (_) {}
+  }
 
-  ensureLink('apple-touch-icon', './icon.svg');
-
-  // ---------- 2. Chỉ chạy khi https: hoặc localhost ----------
+  // ---------- 2. Chỉ chạy tiếp trên https: hoặc localhost ----------
   var proto = location.protocol;
   var host = location.hostname;
   var isLocalhost = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1';
-  var isSecureContextOk = proto === 'https:' || ((proto === 'http:') && isLocalhost);
+  var isSecure = proto === 'https:' || (proto === 'http:' && isLocalhost);
 
-  // Bỏ qua khi mở offline (file:, content:, ...)
-  if (!isSecureContextOk) return;
+  // Bỏ qua file:, content: và các giao thức khác
+  if (!isSecure) return;
 
-  // Đảm bảo viewport có viewport-fit=cover
+  // viewport-fit=cover
   try {
     var vp = head.querySelector('meta[name="viewport"]');
     if (!vp) {
@@ -30820,28 +30810,33 @@ else document.addEventListener('DOMContentLoaded', init);
       head.appendChild(vp);
     } else {
       var content = vp.getAttribute('content') || '';
-      if (!/viewport-fit\s*=/.test(content)) {
+      if (!/viewport-fit\s*=/i.test(content)) {
         content = content.replace(/[,\s]+$/, '');
-        content = content ? content + ', viewport-fit=cover' : 'width=device-width, initial-scale=1, viewport-fit=cover';
+        content += (content ? ', ' : '') + 'viewport-fit=cover';
         vp.setAttribute('content', content);
-      } else if (!/viewport-fit\s*=\s*cover/.test(content)) {
-        vp.setAttribute('content', content.replace(/viewport-fit\s*=\s*[^,\s]+/, 'viewport-fit=cover'));
+      } else if (!/viewport-fit\s*=\s*cover/i.test(content)) {
+        vp.setAttribute('content', content.replace(/viewport-fit\s*=\s*[^,\s]+/i, 'viewport-fit=cover'));
       }
     }
-  } catch (e) { /* bỏ qua */ }
+  } catch (e) {
+    try { console.warn('[v11-pwa-setup] Không thể cập nhật viewport:', e); } catch (_) {}
+  }
 
-  // Đăng ký Service Worker an toàn
+  // Đăng ký Service Worker
   try {
     if ('serviceWorker' in navigator) {
       var register = function () {
         try {
-          navigator.serviceWorker.register('./sw.js').catch(function (err) {
-            if (window.console && console.warn) console.warn('[v11-pwa-setup] SW register thất bại:', err);
+          navigator.serviceWorker.register('./sw.js').then(function (reg) {
+            try { console.log('[v11-pwa-setup] Service Worker đã đăng ký, scope:', reg.scope); } catch (_) {}
+          }).catch(function (err) {
+            try { console.warn('[v11-pwa-setup] Đăng ký Service Worker thất bại:', err); } catch (_) {}
           });
-        } catch (e) {
-          if (window.console && console.warn) console.warn('[v11-pwa-setup] SW lỗi:', e);
+        } catch (err) {
+          try { console.warn('[v11-pwa-setup] Lỗi đăng ký Service Worker:', err); } catch (_) {}
         }
       };
+
       if (document.readyState === 'complete') {
         register();
       } else {
@@ -30849,7 +30844,7 @@ else document.addEventListener('DOMContentLoaded', init);
       }
     }
   } catch (e) {
-    if (window.console && console.warn) console.warn('[v11-pwa-setup] Lỗi:', e);
+    try { console.warn('[v11-pwa-setup] Service Worker không khả dụng:', e); } catch (_) {}
   }
 })();
 </script>
