@@ -1,0 +1,17 @@
+{
+  "name": "Quản Lý Dinh Dưỡng AI",
+  "short_name": "Dinh Dưỡng",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
