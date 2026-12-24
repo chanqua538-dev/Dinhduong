@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#059669" />
   <meta name="color-scheme" content="light dark" />
   <script>(function(){try{var m=localStorage.getItem('nutri_theme_v1')||'auto';var d=m==='dark'||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();</script>
-  <title>TCDD — Ổn định v1.17</title>
+  <title>TCDD — Ổn định v1.18</title>
   <!-- ==========================================================================
-       TCDD — TRA CỨU DINH DƯỠNG, CHI PHÍ & HÌNH ẢNH (BẢN ỔN ĐỊNH v1.17)
-       Build: 2026-12-24 · v1.17 (Tab Tra cứu chạm tên mở Popup dinh dưỡng trước + nút Xem chi tiết chuyển sang bảng Chi tiết + nút Tìm Google mở tìm hình ảnh Google udm=2 ngay trong ứng dụng) · 1 File HTML độc lập
+       TCDD — TRA CỨU DINH DƯỠNG, CHI PHÍ & HÌNH ẢNH (BẢN ỔN ĐỊNH v1.18)
+       Build: 2026-12-24 · v1.18 (Nâng cấp UI tổng thể: Bottom Sheet Popup Dinh dưỡng + 4 nút hành động + 4 ô Macro đa sắc kèm thanh tiến độ · Bảng Chi tiết & So sánh 3 màu nhấn · Obsidian Dark & Crisp Light · Toast kính mờ) · 1 File HTML độc lập
        Kiến trúc 4 tầng:
          - LAYER 0: Head, Theme Boot, Base CSS & Manifest (#tcdd-manifest)
          - LAYER 1: HTML Markup 4 Tab + Modals
@@ -22,9 +22,9 @@
   <script id="tcdd-manifest" type="application/json">
 {
   "app": "TCDD — Tra Cứu Dinh Dưỡng, Chi Phí & Hình Ảnh",
-  "version": "1.17.0-stable",
-  "build": "2026-12-24 · v1.17 (Tra cứu chạm tên mở Popup dinh dưỡng trước · nút Xem chi tiết · nút Tìm Google mở ảnh Google udm=2 trong ứng dụng)",
-  "pluginCount": 56,
+  "version": "1.18.0-stable",
+  "build": "2026-12-24 · v1.18 (Nâng cấp UI tổng thể: Bottom Sheet Popup Dinh dưỡng + 4 nút hành động + Macro đa sắc · Obsidian Dark & Crisp Light · Toast kính mờ)",
+  "pluginCount": 57,
   "events": [
     "compare-rendered",
     "day-closed",
@@ -44,7 +44,8 @@
     "V11UnifiedAi",
     "NUT_DICT",
     "TCDD",
-    "V15Pro"
+    "V15Pro",
+    "V18UiCraft"
   ],
   "storageKeys": [
     "nutri_daily_log_v1",
@@ -88,450 +89,458 @@
     {
       "name": "data-dicts.js",
       "layer": "core",
-      "line": 4672,
-      "endLine": 5910,
+      "line": 4681,
+      "endLine": 5919,
       "chars": 101015,
       "desc": "Từ điển ~150 dưỡng chất, từ điển VI→EN, lọc thô, kho món Việt lõi, SEM màu ngữ nghĩa & V11Bus"
     },
     {
       "name": "cost.js",
       "layer": "core",
-      "line": 5911,
-      "endLine": 6246,
+      "line": 5920,
+      "endLine": 6255,
       "chars": 34242,
       "desc": "Phân hệ Quản lý giá thực phẩm, tính chi phí bữa ăn & kinh tế dinh dưỡng (COST + API setPrice)"
     },
     {
       "name": "rpg.js",
       "layer": "core",
-      "line": 6247,
-      "endLine": 8101,
+      "line": 6256,
+      "endLine": 8110,
       "chars": 169954,
       "desc": "Phân hệ Giám định RPG cho từng món & toàn thực đơn (RPG / RPGB)"
     },
     {
       "name": "ai.js",
       "layer": "core",
-      "line": 8102,
-      "endLine": 12336,
+      "line": 8111,
+      "endLine": 12345,
       "chars": 330409,
       "desc": "Tầng gọi Gemini/Web Search, quản lý xoay vòng API Key, 38 chỉ số lõi (đủ 24 vi chất + EPA/DHA/K2/B7/Trans), chụp vỏ sản phẩm/nhãn hoặc gõ tên tự tra web điền form, ước lượng AI & quét ảnh bữa ăn"
     },
     {
       "name": "app.js",
       "layer": "core",
-      "line": 12337,
-      "endLine": 22286,
+      "line": 12346,
+      "endLine": 22295,
       "chars": 590565,
       "desc": "Lõi ứng dụng: state, tra cứu/lọc/sắp xếp kho (v1.17 chạm món mở Popup dinh dưỡng trước + V11OpenFoodDetail + V11OpenGoogleImages), quy đổi đồng bộ vi chất cả 3 tab, khẩu phần 3 lớp, bảng Tự nhập + V19WebBridge, lưu ảnh FIMG, Công thức, Nhật ký + Adaptive TDEE + Chấm 3s"
     },
     {
       "name": "v11-ctx-chat.js",
       "layer": "ai",
-      "line": 22290,
-      "endLine": 23440,
+      "line": 22299,
+      "endLine": 23449,
       "chars": 62164,
       "desc": "Trích dẫn & hỏi đáp theo ngữ cảnh trực tiếp từ món ăn / chỉ số"
     },
     {
       "name": "v11-mscan-plus.js",
       "layer": "ai",
-      "line": 23442,
-      "endLine": 23981,
+      "line": 23451,
+      "endLine": 23990,
       "chars": 21652,
       "desc": "Mở rộng quét ảnh bữa ăn (hỗ trợ Groq Vision & tinh chỉnh kết quả)"
     },
     {
       "name": "v11-nas-pro.js",
       "layer": "ai",
-      "line": 23983,
-      "endLine": 24894,
+      "line": 23992,
+      "endLine": 24903,
       "chars": 45010,
       "desc": "Nâng cấp Trợ lý dinh dưỡng (chế độ ràng buộc, suy nghĩ sâu, mô phỏng)"
     },
     {
       "name": "v11-meal-cost.js",
       "layer": "feature",
-      "line": 24896,
-      "endLine": 25791,
+      "line": 24905,
+      "endLine": 25800,
       "chars": 49736,
       "desc": "Chi phí theo bữa, ngân sách còn lại & đồng bộ hiển thị giá"
     },
     {
       "name": "v11-ui-clean.js",
       "layer": "ui",
-      "line": 25793,
-      "endLine": 26544,
+      "line": 25802,
+      "endLine": 26553,
       "chars": 28069,
       "desc": "Chuẩn hóa bố cục tối giản, sticky bar, khoảng đệm màn hình nhỏ & miễn quét MutationObserver cho #v13ImgPop, #v15ProBackdrop"
     },
     {
       "name": "v11-profile-slim.js",
       "layer": "ui",
-      "line": 26546,
-      "endLine": 27112,
+      "line": 26555,
+      "endLine": 27121,
       "chars": 19371,
       "desc": "Thu gọn giao diện Hồ sơ cá nhân 4 phần"
     },
     {
       "name": "v11-lookup-slim.js",
       "layer": "ui",
-      "line": 27114,
-      "endLine": 27451,
+      "line": 27123,
+      "endLine": 27460,
       "chars": 17577,
       "desc": "Tối ưu mật độ hiển thị cột Tra cứu, thanh lọc & căn lề nút 📷 bóc ảnh trong ô tìm kiếm"
     },
     {
       "name": "v11-nas-slim.js",
       "layer": "ui",
-      "line": 27453,
-      "endLine": 27902,
+      "line": 27462,
+      "endLine": 27911,
       "chars": 19123,
       "desc": "Tối ưu bố cục khung Trợ lý dinh dưỡng"
     },
     {
       "name": "v11-list-tags.js",
       "layer": "ui",
-      "line": 27904,
-      "endLine": 28843,
+      "line": 27913,
+      "endLine": 28852,
       "chars": 35828,
       "desc": "Thẻ vi chất nổi bật, nút thao tác nhanh 1 chạm & kéo ngang thủ công mượt trên #searchList (tắt tự chạy chữ)"
     },
     {
       "name": "v11-ch10-polish.js",
       "layer": "ui",
-      "line": 28845,
-      "endLine": 29359,
+      "line": 28854,
+      "endLine": 29368,
       "chars": 25602,
       "desc": "Tinh chỉnh hiệu ứng chuyển tab và phản hồi tương tác"
     },
     {
       "name": "v11-popup-bubble.js",
       "layer": "ui",
-      "line": 29361,
-      "endLine": 29553,
+      "line": 29370,
+      "endLine": 29562,
       "chars": 7317,
       "desc": "Bong bóng và nút kích hoạt popup nổi"
     },
     {
       "name": "v11-ch12-ui-radar.js",
       "layer": "ui",
-      "line": 29555,
-      "endLine": 30708,
+      "line": 29564,
+      "endLine": 30717,
       "chars": 58426,
       "desc": "Biểu đồ Radar dinh dưỡng & trực quan hóa cân bằng đa/vi chất"
     },
     {
       "name": "v11-menu-groups.js",
       "layer": "feature",
-      "line": 30710,
-      "endLine": 32231,
-      "chars": 75433,
-      "desc": "Nhóm món ăn trong Thực đơn + Popup dinh dưỡng dùng chung V11NutriPopup (v1.17 thêm thanh hành động 📊 Xem chi tiết, 🖼️ Tìm Google mở ảnh udm=2 trong ứng dụng & 💬 Hỏi AI)"
+      "line": 30719,
+      "endLine": 32261,
+      "chars": 76332,
+      "desc": "Nhóm món ăn trong Thực đơn + Popup dinh dưỡng Bottom Sheet V11NutriPopup (v1.18 thêm thanh hành động 4 nút 📊 Chi tiết · ➕ Thực đơn · 🖼️ Google · 💬 AI và 4 thẻ Macro kèm thanh tiến độ % Ngày)"
     },
     {
       "name": "v11-intro-unified.js",
       "layer": "ai",
-      "line": 32233,
-      "endLine": 33246,
+      "line": 32263,
+      "endLine": 33276,
       "chars": 43976,
       "desc": "Cửa sổ Giới thiệu món hợp nhất (Tổng quan + Phân tích theo hồ sơ + Chat)"
     },
     {
       "name": "v11-ch16-tags-chatfix.js",
       "layer": "patch",
-      "line": 33248,
-      "endLine": 33911,
+      "line": 33278,
+      "endLine": 33941,
       "chars": 27093,
       "desc": "Tinh chỉnh dải thẻ và khung chat theo ngữ cảnh"
     },
     {
       "name": "v11-compare-ai-popup.js",
       "layer": "ai",
-      "line": 33913,
-      "endLine": 35492,
+      "line": 33943,
+      "endLine": 35522,
       "chars": 78369,
       "desc": "Popup AI phân tích & hỏi đáp chuyên sâu cho tab So sánh"
     },
     {
       "name": "v11-all-in-one-fix.js",
       "layer": "patch",
-      "line": 35494,
-      "endLine": 37099,
+      "line": 35524,
+      "endLine": 37129,
       "chars": 87741,
       "desc": "Bản vá tổng hợp ổn định fetch/UI/event cho nhánh v11"
     },
     {
       "name": "v11-pwa-setup.js",
       "layer": "infra",
-      "line": 37102,
-      "endLine": 37215,
+      "line": 37132,
+      "endLine": 37245,
       "chars": 3844,
       "desc": "Cấu hình PWA (manifest, icon, Service Worker trên HTTPS/localhost)"
     },
     {
       "name": "v11-ai-modal-core.js",
       "layer": "ai",
-      "line": 37217,
-      "endLine": 38853,
+      "line": 37247,
+      "endLine": 38883,
       "chars": 97659,
       "desc": "Khung modal AI thống nhất (streaming, thinking, lịch sử, điều hướng)"
     },
     {
       "name": "v11-unified-assistant.js",
       "layer": "ai",
-      "line": 38855,
-      "endLine": 42685,
+      "line": 38885,
+      "endLine": 42715,
       "chars": 202237,
       "desc": "Trợ lý AI hợp nhất (Thực đơn + Dinh dưỡng + Tối ưu khẩu phần)"
     },
     {
       "name": "v11-model-router.js",
       "layer": "ai",
-      "line": 42687,
-      "endLine": 43407,
+      "line": 42717,
+      "endLine": 43437,
       "chars": 54190,
       "desc": "Bộ định tuyến & tự luân chuyển mô hình Gemini/Groq theo từng loại tác vụ"
     },
     {
       "name": "v11-fab-tab-scope.js",
       "layer": "ui",
-      "line": 43409,
-      "endLine": 43522,
+      "line": 43439,
+      "endLine": 43552,
       "chars": 5322,
       "desc": "Phạm vi hiển thị nút menu nổi (FAB) theo từng tab"
     },
     {
       "name": "v11-lookup-popups.js",
       "layer": "ui",
-      "line": 43524,
-      "endLine": 43741,
+      "line": 43554,
+      "endLine": 43771,
       "chars": 12622,
       "desc": "Popup thêm nhanh & chọn khẩu phần tại tab Tra cứu (v1.11 đồng bộ bộ nhận diện khẩu phần 3 lớp)"
     },
     {
       "name": "v11-chat-store.js",
       "layer": "infra",
-      "line": 43743,
-      "endLine": 44135,
+      "line": 43773,
+      "endLine": 44165,
       "chars": 17548,
       "desc": "Lưu trữ & đồng bộ lịch sử hội thoại AI cục bộ"
     },
     {
       "name": "v11-kho-persist.js",
       "layer": "infra",
-      "line": 44137,
-      "endLine": 44218,
+      "line": 44167,
+      "endLine": 44248,
       "chars": 3397,
       "desc": "Giữ bền vững dữ liệu kho thực phẩm nạp vào IndexedDB/cục bộ"
     },
     {
       "name": "v11-ai-retry-overload.js",
       "layer": "ai",
-      "line": 44220,
-      "endLine": 44322,
+      "line": 44250,
+      "endLine": 44352,
       "chars": 5017,
       "desc": "Tự thử lại khi API quá tải (503/429) với độ trễ thông minh"
     },
     {
       "name": "v11-gemini-first-groq-fallback.js",
       "layer": "ai",
-      "line": 44323,
-      "endLine": 44408,
+      "line": 44353,
+      "endLine": 44438,
       "chars": 5501,
       "desc": "Ưu tiên Gemini, tự dự phòng sang Groq khi hết hạn mức"
     },
     {
       "name": "v11-min-retry.js",
       "layer": "ai",
-      "line": 44409,
-      "endLine": 44521,
+      "line": 44439,
+      "endLine": 44551,
       "chars": 6008,
       "desc": "Giới hạn số lần thử lại tối thiểu tránh treo yêu cầu"
     },
     {
       "name": "v11-assistant-placement.js",
       "layer": "ui",
-      "line": 44522,
-      "endLine": 44527,
+      "line": 44552,
+      "endLine": 44557,
       "chars": 255,
       "desc": "Vị trí nút Trợ lý dinh dưỡng theo tab con Thực đơn"
     },
     {
       "name": "v11-fix-deep-think.js",
       "layer": "patch",
-      "line": 44528,
-      "endLine": 44593,
+      "line": 44558,
+      "endLine": 44623,
       "chars": 3888,
       "desc": "Chuẩn hóa tham số Suy nghĩ sâu (thinkingLevel/budget)"
     },
     {
       "name": "v11-list-search.js",
       "layer": "feature",
-      "line": 44594,
-      "endLine": 44793,
+      "line": 44624,
+      "endLine": 44823,
       "chars": 12817,
       "desc": "Thanh tìm lọc nguyên liệu nhanh ngay trong danh sách Thực đơn"
     },
     {
       "name": "v11-fix-stream.js",
       "layer": "patch",
-      "line": 44794,
-      "endLine": 44812,
+      "line": 44824,
+      "endLine": 44842,
       "chars": 547,
       "desc": "Vá bắt luồng SSE khi mở nhiều khung chat"
     },
     {
       "name": "v11-fix-ui.js",
       "layer": "patch",
-      "line": 44813,
-      "endLine": 44955,
+      "line": 44843,
+      "endLine": 44985,
       "chars": 11194,
       "desc": "Vá hiển thị giao diện và tương thích bố cục"
     },
     {
       "name": "v11-fix-look.html",
       "layer": "patch",
-      "line": 44956,
-      "endLine": 45005,
+      "line": 44986,
+      "endLine": 45035,
       "chars": 3953,
       "desc": "Tinh chỉnh CSS hiển thị khung chat & thanh tìm thực đơn"
     },
     {
       "name": "v11-fix-cut.js",
       "layer": "patch",
-      "line": 45006,
-      "endLine": 45027,
+      "line": 45036,
+      "endLine": 45057,
       "chars": 733,
       "desc": "Vá lỗi cắt luồng giữa chừng khi phản hồi HTTP 200 rỗng"
     },
     {
       "name": "v11-float-chat.js",
       "layer": "ui",
-      "line": 45028,
-      "endLine": 45111,
+      "line": 45058,
+      "endLine": 45141,
       "chars": 4683,
       "desc": "Nút chat AI nổi nhanh toàn trang"
     },
     {
       "name": "v11-nut-assistant.js",
       "layer": "ai",
-      "line": 45112,
-      "endLine": 45456,
+      "line": 45142,
+      "endLine": 45486,
       "chars": 25281,
       "desc": "Trợ lý chuyên sâu bảng dưỡng chất & vi chất"
     },
     {
       "name": "v11-stat-assistant.js",
       "layer": "ai",
-      "line": 45457,
-      "endLine": 45781,
+      "line": 45487,
+      "endLine": 45811,
       "chars": 24233,
       "desc": "Trợ lý phân tích thống kê & nhật ký ăn uống"
     },
     {
       "name": "v11-settings-sync.js",
       "layer": "infra",
-      "line": 45783,
-      "endLine": 46269,
+      "line": 45813,
+      "endLine": 46299,
       "chars": 27391,
       "desc": "Đồng bộ & quản lý cài đặt nâng cao giữa các máy"
     },
     {
       "name": "v11-hidden-mark.js",
       "layer": "feature",
-      "line": 46271,
-      "endLine": 46416,
+      "line": 46301,
+      "endLine": 46446,
       "chars": 7384,
       "desc": "Đánh dấu ẩn/tạm tắt từng nguyên liệu trong thực đơn"
     },
     {
       "name": "v11-groq-gate.js",
       "layer": "ai",
-      "line": 46418,
-      "endLine": 46506,
+      "line": 46448,
+      "endLine": 46536,
       "chars": 3865,
       "desc": "Cổng kiểm soát giới hạn tốc độ & token Groq"
     },
     {
       "name": "v11-mobile-layout-fix.js",
       "layer": "ui",
-      "line": 46507,
-      "endLine": 46779,
+      "line": 46537,
+      "endLine": 46809,
       "chars": 16701,
       "desc": "Tối ưu khoảng cách, nút bấm và hiệu ứng cho màn hình điện thoại"
     },
     {
       "name": "v11-data-compact.js",
       "layer": "ui",
-      "line": 46781,
-      "endLine": 46956,
+      "line": 46811,
+      "endLine": 46986,
       "chars": 9281,
       "desc": "Thu gọn các mục con trong tab Dữ liệu & Cài đặt"
     },
     {
       "name": "v13-popup-chrome.html",
       "layer": "ui",
-      "line": 46957,
-      "endLine": 47106,
+      "line": 46987,
+      "endLine": 47136,
       "chars": 10152,
       "desc": "Thanh tiêu đề, chip gợi ý & khung chuẩn cho popup AI"
     },
     {
       "name": "v14-popup-fold-deep.html",
       "layer": "ui",
-      "line": 47107,
-      "endLine": 47328,
+      "line": 47137,
+      "endLine": 47358,
       "chars": 12682,
       "desc": "Thu gọn sâu & tối ưu vùng đọc trong popup AI"
     },
     {
       "name": "v15-manual-bulk-import.html",
       "layer": "feature",
-      "line": 47330,
-      "endLine": 48153,
+      "line": 47360,
+      "endLine": 48183,
       "chars": 63542,
       "desc": "Nhập hàng loạt món ăn từ văn bản / bảng / ảnh nhãn"
     },
     {
       "name": "v11-ch3-universal-actions.js",
       "layer": "feature",
-      "line": 48156,
-      "endLine": 48517,
+      "line": 48186,
+      "endLine": 48547,
       "chars": 18459,
       "desc": "Thanh hành động dùng chung, xác nhận 2 bước & phím tắt nhanh"
     },
     {
       "name": "v11-info-tips.js",
       "layer": "ui",
-      "line": 48520,
-      "endLine": 48873,
+      "line": 48550,
+      "endLine": 48903,
       "chars": 20829,
       "desc": "Hệ thống chú thích ⓘ giải thích nhanh các chỉ số & công cụ"
     },
     {
       "name": "v11-visual-delight.js",
       "layer": "polish",
-      "line": 48874,
-      "endLine": 58106,
+      "line": 48904,
+      "endLine": 58136,
       "chars": 384765,
       "desc": "Lớp hoàn thiện UI v25–v32 + v1.1–v1.16: Sticky Dock 3 tầng, lịch 1 chạm, 9 EAA, Tự cân 100% Calo, 24 vi chất + UL + 4 Tỷ lệ sinh học, Đi chợ & Tồn kho dự báo ngày hết đồng bộ ngưỡng ≤7 ngày, và Bảng công cụ nhanh 3 gạch tích hợp bộ tính năng v1.16"
     },
     {
       "name": "v15-pro-suite.js",
       "layer": "feature",
-      "line": 58109,
-      "endLine": 59170,
+      "line": 58139,
+      "endLine": 59200,
       "chars": 62879,
       "desc": "Bộ 5 công cụ thực chiến v1.16: Xuất Thực đơn → AI (đủ 28 vi chất, chất béo, hoạt chất, độ phủ EAA/Vit C & liệt kê món trống cột), Bóc hóa đơn → Giá (lọc toàn kho + sửa KL), Radar Hấp thu (đọc đúng mảng nhóm bữa, không nhận nhầm Đậu gà/Bơ/Cà), Chia mẻ nấu sẵn, và Đổi món tối ưu (khớp chéo VN↔USDA, yêu cầu dữ liệu thật)"
     },
     {
+      "name": "v18-ui-craft.js",
+      "layer": "polish",
+      "line": 59201,
+      "endLine": 59425,
+      "chars": 19507,
+      "desc": "Lớp nâng cấp UI tổng thể v1.18 (thuần CSS, 0 MutationObserver): Bottom Sheet Popup Dinh dưỡng, 4 thẻ Macro đa sắc + thanh tiến độ vi mô, Obsidian Dark & Crisp Light 3 tầng, So sánh 3 màu nhấn, Toast kính mờ & thanh cuộn mảnh"
+    },
+    {
       "name": "v12-stable-runtime.js",
       "layer": "runtime",
-      "line": 59172,
-      "endLine": 59433,
-      "chars": 13021,
-      "desc": "Bản ổn định v1.17: API window.TCDD (health, manifest, registerPlugin sandbox, addStyle, copyAiBlueprint) & khung bảo trì trong Tab 4"
+      "line": 59428,
+      "endLine": 59689,
+      "chars": 13038,
+      "desc": "Bản ổn định v1.18: API window.TCDD (health, manifest, registerPlugin sandbox, addStyle, copyAiBlueprint) & khung bảo trì trong Tab 4"
     }
   ]
 }
@@ -31882,14 +31891,21 @@ html[data-theme="dark"] .v11-fair-note.is-info{background:var(--rc-soft);color:v
   }
   function nutriBodyHtml(food, grams, targets, hideMissing) {
     var n = food.n, k = grams / 100, html = '';
-    var tiles = [['CALO', 1008, 'kcal'], ['ĐẠM', 1003, 'g'], ['CARB', 1005, 'g'], ['BÉO', 1004, 'g']];
+    var tiles = [
+      ['CALO', 1008, 'kcal', 'is-cal'],
+      ['ĐẠM', 1003, 'g', 'is-pro'],
+      ['CARB', 1005, 'g', 'is-carb'],
+      ['BÉO', 1004, 'g', 'is-fat']
+    ];
     html += '<div class="v11-nt-tiles">' + tiles.map(function (t) {
       var p = numVal(n, t[1]);
       var v = p == null ? null : p * k;
       var dv = getDv(targets, t[1]);
       var pct = (v != null && dv > 0) ? Math.round(v / dv * 100) : null;
-      return '<div class="v11-nt-tile"><div class="v11-nt-tl">' + t[0] + '</div>' +
+      var w = pct == null ? 0 : Math.min(100, Math.max(0, pct));
+      return '<div class="v11-nt-tile ' + t[3] + '"><div class="v11-nt-tl">' + t[0] + '</div>' +
         '<div class="v11-nt-tv">' + (v == null ? '—' : fmt(v) + '<small> ' + t[2] + '</small>') + '</div>' +
+        '<div class="v11-nt-tbar"><i style="width:' + w + '%"></i></div>' +
         '<div class="v11-nt-tp">' + (pct == null ? '—' : pct + '% Ngày') + '</div></div>';
     }).join('') + '</div>';
 
@@ -31954,21 +31970,27 @@ html[data-theme="dark"] .v11-fair-note.is-info{background:var(--rc-soft);color:v
     var realFid = (typeof fid === 'string' && getFoodById(fid)) ? fid : ((food && food.id && getFoodById(food.id)) ? food.id : null);
     var actsHtml = realFid
       ? ('<div class="v11-nt-acts">' +
-          '<button type="button" class="v11-nt-act is-det" data-a="detail">📊 Xem chi tiết</button>' +
-          '<button type="button" class="v11-nt-act is-gg" data-a="gimg">🖼️ Tìm Google</button>' +
-          '<button type="button" class="v11-nt-act" data-a="ai">💬 Hỏi AI</button>' +
+          '<button type="button" class="v11-nt-act is-det" data-a="detail">📊 Chi tiết</button>' +
+          '<button type="button" class="v11-nt-act is-add" data-a="addmenu">➕ Thực đơn</button>' +
+          '<button type="button" class="v11-nt-act is-gg" data-a="gimg">🖼️ Google</button>' +
+          '<button type="button" class="v11-nt-act is-ai" data-a="ai">💬 AI</button>' +
         '</div>')
       : '';
     b.innerHTML =
       '<div class="v11-nt-card" role="dialog">' +
-      '<div class="v11-nt-head"><div class="v11-nt-title">' + esc(getName(food)) + '</div>' +
-      (realFid ? '' : '<button class="v11-nt-ai" data-a="ai">💬 AI</button>') +
-      '<button data-a="x" aria-label="Đóng">×</button></div>' +
-      actsHtml +
-      '<div class="v11-nt-ctl"><label>Khối lượng <input class="v11-nt-g" type="text" inputmode="decimal" value="' + esc(String(g0).replace('.', ',')) + '"> g</label>' +
-      '<div class="v11-nt-pills">' + pills.map(function (p) { return '<button class="v11-nt-pill" data-g="' + p + '">' + p + 'g</button>'; }).join('') + '</div></div>' +
-      '<label class="v11-nt-hide"><input type="checkbox" class="v11-nt-hidechk" checked> Ẩn chỉ số chưa có dữ liệu (—)</label>' +
-      '<div id="v11NtBody"></div></div>';
+      '<div class="v11-nt-top">' +
+        '<div class="v11-nt-handle" aria-hidden="true"></div>' +
+        '<div class="v11-nt-head"><div class="v11-nt-title">' + esc(getName(food)) + '</div>' +
+        (realFid ? '' : '<button class="v11-nt-ai" data-a="ai">💬 AI</button>') +
+        '<button class="v11-nt-x" data-a="x" aria-label="Đóng">×</button></div>' +
+        actsHtml +
+      '</div>' +
+      '<div class="v11-nt-scroll">' +
+        '<div class="v11-nt-ctl"><label>Khối lượng <input class="v11-nt-g" type="text" inputmode="decimal" value="' + esc(String(g0).replace('.', ',')) + '"> g</label>' +
+        '<div class="v11-nt-pills">' + pills.map(function (p) { return '<button class="v11-nt-pill" data-g="' + p + '">' + p + 'g</button>'; }).join('') + '</div></div>' +
+        '<label class="v11-nt-hide"><input type="checkbox" class="v11-nt-hidechk" checked> Ẩn chỉ số chưa có dữ liệu (—)</label>' +
+        '<div id="v11NtBody"></div>' +
+      '</div></div>';
     document.body.appendChild(b);
     var gi = b.querySelector('.v11-nt-g'), chk = b.querySelector('.v11-nt-hidechk'), body = b.querySelector('#v11NtBody');
     function render() {
@@ -31997,6 +32019,14 @@ html[data-theme="dark"] .v11-fair-note.is-info{background:var(--rc-soft);color:v
         var curG = toNum(gi.value) || g0 || 100;
         closeNutri();
         if (typeof window.V11OpenFoodDetail === 'function') window.V11OpenFoodDetail(realFid, curG);
+      } else if (act === 'addmenu' && realFid) {
+        var addG = toNum(gi.value) || g0 || 100;
+        closeNutri();
+        if (window.V11LookupAddDialog && typeof window.V11LookupAddDialog.open === 'function') {
+          window.V11LookupAddDialog.open(realFid);
+        } else if (typeof addFoodToMenu === 'function') {
+          addFoodToMenu(realFid, addG);
+        }
       } else if (act === 'gimg') {
         if (typeof window.V11OpenGoogleImages === 'function') {
           window.V11OpenGoogleImages(food);
@@ -59168,6 +59198,232 @@ html[data-theme="dark"] .v32-s-chip {
 })();
 </script>
 <!-- V11_PLUGIN:v15-pro-suite.js:END -->
+  <!-- V11_PLUGIN:v18-ui-craft.js:START -->
+<script>
+/* ============================================================================
+ * v18-ui-craft.js — Nâng cấp UI tổng thể v1.18 (Obsidian Dark + Crisp Light)
+ * Thiết kế đồng nhất: Bottom Sheet Popup Dinh dưỡng, 4 thẻ Macro đa sắc,
+ * Thanh tìm kiếm & Danh sách Tra cứu tinh gọn, So sánh 3 cột có màu nhấn,
+ * Menu 3 gạch & Bộ Công cụ Pro liền mạch, Toast kính mờ & Thanh cuộn mảnh.
+ * (Thuần CSS hiệu năng cao — 0 MutationObserver, không ảnh hưởng .app-header)
+ * ============================================================================ */
+(function () {
+  'use strict';
+  var ID = 'v18-ui-craft-css';
+  if (document.getElementById(ID)) return;
+
+  var css = [
+    /* ---------- 1. HỆ MÀU NỀN & BỀ MẶT 3 TẦNG (OBSIDIAN DARK + CRISP LIGHT) ---------- */
+    'html[data-theme="dark"]{',
+      '--bg:#0b0f19;--card:#121826;--soft:#1a2335;',
+      '--border:rgba(148,163,184,.12);--border-strong:rgba(148,163,184,.22);',
+      '--v11-bg:#121826;--v11-card:#1a2335;--v11-line:rgba(148,163,184,.16);',
+      '--v11-fg:#f1f5f9;--v11-mut:#94a3b8;--v11-acc:#10b981;',
+    '}',
+    'html[data-theme="light"]{',
+      '--bg:#f3f6fa;--card:#ffffff;--soft:#eef2f7;',
+      '--border:rgba(15,23,42,.08);--border-strong:rgba(15,23,42,.15);',
+      '--v11-bg:#ffffff;--v11-card:#f8fafc;--v11-line:rgba(15,23,42,.09);',
+      '--v11-fg:#0f172a;--v11-mut:#64748b;--v11-acc:#059669;',
+    '}',
+    'html[data-theme="dark"] body{background-color:#0b0f19!important}',
+    'html[data-theme="dark"] body .card{background:#121826!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 10px 30px rgba(0,0,0,.38)!important;border-radius:14px!important}',
+    'html[data-theme="light"] body .card{background:#ffffff!important;border:1px solid rgba(15,23,42,.065)!important;box-shadow:0 4px 20px rgba(15,23,42,.045)!important;border-radius:14px!important}',
+    'html[data-theme="dark"] body .app-header{background:#0d1220!important;border-bottom:1px solid rgba(255,255,255,.07)!important}',
+
+    /* ---------- 2. POPUP DINH DƯỠNG (#v11MenuNutriBackdrop) — BOTTOM SHEET ĐẲNG CẤP ---------- */
+    '@keyframes v18SheetUp{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}',
+    '#v11MenuNutriBackdrop{',
+      'background:rgba(2,6,23,.58)!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important;',
+      'align-items:flex-end!important;justify-content:center!important;padding:max(14px,env(safe-area-inset-top,0px)) 0 0!important;',
+    '}',
+    '@media (min-width:640px){#v11MenuNutriBackdrop{align-items:center!important;padding:18px!important}}',
+    '#v11MenuNutriBackdrop .v11-nt-card{',
+      'display:flex!important;flex-direction:column!important;overflow:hidden!important;',
+      'width:100%!important;max-width:540px!important;max-height:min(90dvh,780px)!important;',
+      'padding:0!important;border-radius:24px 24px 0 0!important;',
+      'background:var(--card,#ffffff)!important;color:var(--text,#0f172a)!important;',
+      'border:1px solid rgba(148,163,184,.18)!important;border-bottom:0!important;',
+      'box-shadow:0 -18px 48px rgba(0,0,0,.34)!important;',
+      'animation:v18SheetUp .22s cubic-bezier(.22,1,.36,1) both;font-variant-numeric:tabular-nums;',
+    '}',
+    '@media (min-width:640px){#v11MenuNutriBackdrop .v11-nt-card{border-radius:20px!important;border-bottom:1px solid rgba(148,163,184,.18)!important;box-shadow:0 24px 64px rgba(0,0,0,.42)!important}}',
+    '.v11-nt-top{',
+      'flex:none;padding:8px 14px 10px;background:var(--card,#ffffff);',
+      'border-bottom:1px solid var(--border,rgba(15,23,42,.08));',
+    '}',
+    '.v11-nt-handle{width:38px;height:4px;border-radius:99px;background:var(--border-strong,#cbd5e1);margin:0 auto 9px;opacity:.7}',
+    '@media (min-width:640px){.v11-nt-handle{display:none}}',
+    '#v11MenuNutriBackdrop .v11-nt-head{margin-bottom:9px!important;gap:10px!important;align-items:flex-start!important}',
+    '#v11MenuNutriBackdrop .v11-nt-title{font-size:16.5px!important;font-weight:800!important;letter-spacing:-.015em;line-height:1.3!important}',
+    '#v11MenuNutriBackdrop .v11-nt-x{',
+      'width:32px!important;height:32px!important;padding:0!important;border-radius:10px!important;',
+      'display:inline-flex!important;align-items:center!important;justify-content:center!important;',
+      'font-size:19px!important;font-weight:700!important;background:var(--soft,#eef2f7)!important;color:var(--muted,#64748b)!important;',
+    '}',
+    '#v11MenuNutriBackdrop .v11-nt-acts{',
+      'display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:0!important;',
+    '}',
+    '@media (max-width:370px){#v11MenuNutriBackdrop .v11-nt-acts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}',
+    '#v11MenuNutriBackdrop .v11-nt-act{',
+      'min-height:35px!important;padding:5px 6px!important;border-radius:11px!important;',
+      'font-size:12px!important;font-weight:800!important;letter-spacing:-.01em;',
+      'transition:transform .12s ease,filter .15s ease,background .15s ease!important;',
+    '}',
+    '#v11MenuNutriBackdrop .v11-nt-act:active{transform:scale(.95)!important}',
+    '#v11MenuNutriBackdrop .v11-nt-act.is-det{background:linear-gradient(135deg,#059669,#10b981)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 4px 12px -4px rgba(5,150,105,.6)}',
+    '#v11MenuNutriBackdrop .v11-nt-act.is-add{background:rgba(16,185,129,.12)!important;border-color:rgba(16,185,129,.32)!important;color:#047857!important}',
+    'html[data-theme="dark"] #v11MenuNutriBackdrop .v11-nt-act.is-add{background:rgba(16,185,129,.16)!important;border-color:rgba(52,211,153,.35)!important;color:#6ee7b7!important}',
+    '#v11MenuNutriBackdrop .v11-nt-act.is-gg{background:rgba(59,130,246,.11)!important;border-color:rgba(59,130,246,.30)!important;color:#1d4ed8!important}',
+    'html[data-theme="dark"] #v11MenuNutriBackdrop .v11-nt-act.is-gg{background:rgba(59,130,246,.16)!important;border-color:rgba(96,165,250,.34)!important;color:#93c5fd!important}',
+    '#v11MenuNutriBackdrop .v11-nt-act.is-ai{background:var(--soft,#eef2f7)!important;border-color:var(--border-strong)!important;color:var(--text)!important}',
+    '.v11-nt-scroll{',
+      'flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;',
+      'padding:11px 14px calc(18px + env(safe-area-inset-bottom,0px));',
+    '}',
+    '#v11MenuNutriBackdrop .v11-nt-ctl{',
+      'background:var(--soft,#eef2f7);border:1px solid var(--border);border-radius:13px;padding:8px 10px;margin-bottom:8px!important;',
+    '}',
+    '#v11MenuNutriBackdrop .v11-nt-ctl input.v11-nt-g{',
+      'width:76px!important;height:32px!important;min-height:32px!important;padding:0 8px!important;',
+      'font-weight:800!important;border-radius:9px!important;background:var(--card)!important;',
+      'border:1.5px solid rgba(16,185,129,.42)!important;',
+    '}',
+    '#v11MenuNutriBackdrop .v11-nt-pill{font-weight:700!important;padding:4px 9px!important;transition:all .14s ease}',
+    '#v11MenuNutriBackdrop .v11-nt-pill.on{background:linear-gradient(135deg,#059669,#10b981)!important;border-color:transparent!important;box-shadow:0 3px 8px -3px rgba(5,150,105,.55)}',
+
+    /* 4 ô Macro trong Popup dinh dưỡng: sắc thái 4 màu tinh tế + thanh tiến độ vi mô */
+    '#v11MenuNutriBackdrop .v11-nt-tiles{gap:7px!important;margin-bottom:11px!important}',
+    '#v11MenuNutriBackdrop .v11-nt-tile{',
+      'position:relative;overflow:hidden;border-radius:13px!important;padding:9px 5px 7px!important;',
+      'background:var(--soft,#f8fafc)!important;border:1px solid var(--border)!important;',
+    '}',
+    '#v11MenuNutriBackdrop .v11-nt-tile::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px 3px 0 0}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-cal::before{background:linear-gradient(90deg,#f59e0b,#f97316)}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-pro::before{background:linear-gradient(90deg,#10b981,#059669)}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-carb::before{background:linear-gradient(90deg,#38bdf8,#2563eb)}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-fat::before{background:linear-gradient(90deg,#f472b6,#db2777)}',
+    '#v11MenuNutriBackdrop .v11-nt-tbar{height:4px;border-radius:99px;background:rgba(148,163,184,.22);margin:4px 6px 3px;overflow:hidden}',
+    '#v11MenuNutriBackdrop .v11-nt-tbar i{display:block;height:100%;border-radius:99px;transition:width .35s cubic-bezier(.22,1,.36,1)}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-cal .v11-nt-tbar i{background:#f97316}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-pro .v11-nt-tbar i{background:#10b981}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-carb .v11-nt-tbar i{background:#38bdf8}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-fat .v11-nt-tbar i{background:#ec4899}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-cal .v11-nt-tp{color:#ea580c}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-pro .v11-nt-tp{color:#059669}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-carb .v11-nt-tp{color:#0284c7}',
+    '#v11MenuNutriBackdrop .v11-nt-tile.is-fat .v11-nt-tp{color:#db2777}',
+    'html[data-theme="dark"] #v11MenuNutriBackdrop .v11-nt-tile.is-cal .v11-nt-tp{color:#fbbf24}',
+    'html[data-theme="dark"] #v11MenuNutriBackdrop .v11-nt-tile.is-pro .v11-nt-tp{color:#34d399}',
+    'html[data-theme="dark"] #v11MenuNutriBackdrop .v11-nt-tile.is-carb .v11-nt-tp{color:#7dd3fc}',
+    'html[data-theme="dark"] #v11MenuNutriBackdrop .v11-nt-tile.is-fat .v11-nt-tp{color:#f9a8d4}',
+    '#v11MenuNutriBackdrop .v11-nt-card details{border-radius:13px!important;border:1px solid var(--border)!important;background:var(--soft)!important;margin-bottom:8px!important}',
+    '#v11MenuNutriBackdrop .v11-nt-card details summary{padding:10px 12px!important;font-size:12px!important;letter-spacing:.03em;background:transparent}',
+    '#v11MenuNutriBackdrop .v11-nt-row{padding:7px 12px!important;font-size:13px!important;transition:background .12s ease}',
+    '#v11MenuNutriBackdrop .v11-nt-row:hover{background:rgba(16,185,129,.07)}',
+
+    /* ---------- 3. BẢNG CHI TIẾT MÓN (#detailPanel) — 4 Ô MACRO ĐA SẮC & BẢNG SẮC NÉT ---------- */
+    '#detailPanel .detail-title{letter-spacing:-.02em;font-size:19.5px!important}',
+    '#detailPanel .detail-actions{gap:6px!important}',
+    '#detailPanel .detail-actions .btn{border-radius:10px!important;font-weight:700!important;transition:transform .12s ease,background .15s ease,border-color .15s ease!important}',
+    '#detailPanel .detail-actions .btn:active{transform:scale(.95)!important}',
+    '#detailPanel .gram-bar{border-radius:13px!important;border:1px solid var(--border)!important;background:var(--soft)!important;padding:9px 12px!important}',
+    '#detailPanel .cost-bar{border-radius:12px!important;padding:8px 11px!important}',
+    'body #detailMacroGrid .macro-box,body #menuMacroGrid .macro-box{',
+      'position:relative;overflow:hidden;border-radius:13px!important;padding:11px 12px!important;',
+      'border:1px solid var(--border)!important;border-left:1px solid var(--border)!important;',
+      'transition:transform .14s ease,border-color .16s ease,box-shadow .16s ease!important;',
+    '}',
+    'body #detailMacroGrid .macro-box::before,body #menuMacroGrid .macro-box::before{',
+      'content:"";position:absolute;left:0;right:0;top:0;height:3px;',
+    '}',
+    'body #detailMacroGrid .macro-box:nth-child(4n+1)::before,body #menuMacroGrid .macro-box:nth-child(4n+1)::before{background:linear-gradient(90deg,#f59e0b,#f97316)}',
+    'body #detailMacroGrid .macro-box:nth-child(4n+2)::before,body #menuMacroGrid .macro-box:nth-child(4n+2)::before{background:linear-gradient(90deg,#10b981,#059669)}',
+    'body #detailMacroGrid .macro-box:nth-child(4n+3)::before,body #menuMacroGrid .macro-box:nth-child(4n+3)::before{background:linear-gradient(90deg,#38bdf8,#2563eb)}',
+    'body #detailMacroGrid .macro-box:nth-child(4n+4)::before,body #menuMacroGrid .macro-box:nth-child(4n+4)::before{background:linear-gradient(90deg,#f472b6,#db2777)}',
+    'body #detailMacroGrid .macro-box:nth-child(4n+1) .macro-dv,body #menuMacroGrid .macro-box:nth-child(4n+1) .macro-dv{color:#d97706!important}',
+    'body #detailMacroGrid .macro-box:nth-child(4n+2) .macro-dv,body #menuMacroGrid .macro-box:nth-child(4n+2) .macro-dv{color:#059669!important}',
+    'body #detailMacroGrid .macro-box:nth-child(4n+3) .macro-dv,body #menuMacroGrid .macro-box:nth-child(4n+3) .macro-dv{color:#0284c7!important}',
+    'body #detailMacroGrid .macro-box:nth-child(4n+4) .macro-dv,body #menuMacroGrid .macro-box:nth-child(4n+4) .macro-dv{color:#db2777!important}',
+    'html[data-theme="dark"] body #detailMacroGrid .macro-box,html[data-theme="dark"] body #menuMacroGrid .macro-box{background:#182133!important;border-color:rgba(255,255,255,.07)!important}',
+    'html[data-theme="dark"] body #detailMacroGrid .macro-box:nth-child(4n+1) .macro-dv,html[data-theme="dark"] body #menuMacroGrid .macro-box:nth-child(4n+1) .macro-dv{color:#fbbf24!important}',
+    'html[data-theme="dark"] body #detailMacroGrid .macro-box:nth-child(4n+2) .macro-dv,html[data-theme="dark"] body #menuMacroGrid .macro-box:nth-child(4n+2) .macro-dv{color:#34d399!important}',
+    'html[data-theme="dark"] body #detailMacroGrid .macro-box:nth-child(4n+3) .macro-dv,html[data-theme="dark"] body #menuMacroGrid .macro-box:nth-child(4n+3) .macro-dv{color:#7dd3fc!important}',
+    'html[data-theme="dark"] body #detailMacroGrid .macro-box:nth-child(4n+4) .macro-dv,html[data-theme="dark"] body #menuMacroGrid .macro-box:nth-child(4n+4) .macro-dv{color:#f9a8d4!important}',
+    'details.nut-group>summary.nut-group-banner{',
+      'border-radius:11px!important;padding:8px 12px!important;border:1px solid var(--border);',
+      'background:linear-gradient(90deg,rgba(16,185,129,.10),rgba(14,165,233,.06))!important;color:var(--primary)!important;',
+    '}',
+    'html[data-theme="dark"] details.nut-group>summary.nut-group-banner{',
+      'background:linear-gradient(90deg,rgba(16,185,129,.14),rgba(56,189,248,.07))!important;color:#6ee7b7!important;border-color:rgba(52,211,153,.18)!important;',
+    '}',
+    'html[data-theme="dark"] details.nut-group .ng-count{background:rgba(11,15,25,.6)!important;color:#cbd5e1!important}',
+
+    /* ---------- 4. TRA CỨU (#tab-lookup) — TÌM KIẾM, SEGMENTED CONTROL & THẺ MÓN ---------- */
+    '#tab-lookup #searchInput{',
+      'border-radius:12px!important;border:1.5px solid var(--border-strong)!important;background:var(--soft)!important;',
+      'transition:border-color .16s ease,box-shadow .16s ease,background .16s ease!important;',
+    '}',
+    '#tab-lookup #searchInput:focus{',
+      'background:var(--card)!important;border-color:#10b981!important;box-shadow:0 0 0 3px rgba(16,185,129,.18)!important;',
+    '}',
+    '.lk-seg{border-radius:11px!important;padding:3px!important;background:var(--soft)!important;border:1px solid var(--border)}',
+    '.lk-seg-btn{border-radius:8px!important;min-height:33px!important;font-size:12.5px!important;transition:all .16s ease!important}',
+    '.lk-seg-btn.active{background:var(--card)!important;box-shadow:0 2px 8px rgba(15,23,42,.10)!important;color:#059669!important}',
+    'html[data-theme="dark"] .lk-seg-btn.active{background:#233048!important;color:#34d399!important;box-shadow:0 2px 10px rgba(0,0,0,.35)!important}',
+    '#searchList .food-item{transition:transform .12s ease,border-color .15s ease,background .15s ease,box-shadow .15s ease!important}',
+    '#searchList .food-item:active{transform:scale(.986)!important}',
+    '@media (hover:hover){#searchList .food-item:hover{border-color:rgba(16,185,129,.42)!important;box-shadow:0 4px 14px -6px rgba(15,23,42,.14)!important}}',
+
+    /* ---------- 5. THANH ĐIỀU HƯỚNG ĐÁY, TAB CON THỰC ĐƠN & DÒNG NGUYÊN LIỆU ---------- */
+    'body .mtabs{border-radius:12px!important;padding:3px!important;background:var(--soft)!important;border:1px solid var(--border)!important}',
+    'body .mtabs button{border-radius:9px!important;transition:all .16s ease!important}',
+    'body .mtabs button.on{background:linear-gradient(135deg,#059669,#10b981)!important;box-shadow:0 3px 10px -3px rgba(5,150,105,.5)!important}',
+    '#menuItemsList .menu-item-row input.gram-input:focus{border-color:#10b981!important;box-shadow:0 0 0 3px rgba(16,185,129,.20)!important}',
+    '#tab-menu .ds-bar{border-radius:12px!important;padding:6px 8px!important}',
+    '#tab-menu .bud3b{border-radius:12px!important}',
+
+    /* ---------- 6. TAB SO SÁNH (#tab-compare) — 3 CỘT CÓ MÀU NHẤN ---------- */
+    '#tab-compare .compare-slot{position:relative;overflow:hidden;border-radius:13px!important;border:1px solid var(--border)!important;background:var(--soft)!important}',
+    '#tab-compare .compare-slot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px}',
+    '#tab-compare .compare-slot:nth-child(3n+1)::before{background:linear-gradient(90deg,#10b981,#059669)}',
+    '#tab-compare .compare-slot:nth-child(3n+2)::before{background:linear-gradient(90deg,#38bdf8,#2563eb)}',
+    '#tab-compare .compare-slot:nth-child(3n+3)::before{background:linear-gradient(90deg,#a78bfa,#7c3aed)}',
+    'html[data-theme="dark"] #tab-compare .compare-slot{background:#182133!important;border-color:rgba(255,255,255,.08)!important}',
+    '#tab-compare .best-cell{background:rgba(16,185,129,.12)!important;color:#047857!important}',
+    'html[data-theme="dark"] #tab-compare .best-cell{background:rgba(16,185,129,.18)!important;color:#6ee7b7!important}',
+
+    /* ---------- 7. MENU 3 GẠCH (#v37HubBackdrop), PRO SUITE (#v15ProBackdrop) & TOAST KÍNH MỜ ---------- */
+    '#v37HubBackdrop .v37-tile{border-radius:13px!important;transition:transform .12s ease,border-color .15s ease,background .15s ease!important}',
+    '#v37HubBackdrop .v37-tile:active{transform:scale(.96)!important}',
+    'html[data-theme="dark"] #v37HubBackdrop .v37-tile{background:#182133!important;border-color:rgba(255,255,255,.08)!important}',
+    'html[data-theme="dark"] #v37HubBackdrop .v34-sheet,html[data-theme="dark"] #v15ProBackdrop .v34-sheet{background:#121826!important;border-color:rgba(255,255,255,.09)!important}',
+    'html[data-theme="dark"] .v15-box,html[data-theme="dark"] .v15-card,html[data-theme="dark"] .v15-swap-row{background:#182133!important;border-color:rgba(255,255,255,.08)!important}',
+    '.toast{',
+      'border-radius:999px!important;padding:9px 16px!important;',
+      'background:rgba(15,23,42,.92)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);',
+      'border:1px solid rgba(52,211,153,.28)!important;box-shadow:0 12px 32px rgba(0,0,0,.32)!important;',
+    '}',
+
+    /* ---------- 8. THANH CUỘN MẢNH & REDUCED MOTION ---------- */
+    '@media (hover:hover){',
+      '::-webkit-scrollbar{width:6px;height:6px}',
+      '::-webkit-scrollbar-track{background:transparent}',
+      '::-webkit-scrollbar-thumb{background:rgba(148,163,184,.32);border-radius:99px}',
+      '::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.52)}',
+    '}',
+    '@media (prefers-reduced-motion:reduce){#v11MenuNutriBackdrop .v11-nt-card,#v11MenuNutriBackdrop .v11-nt-tbar i{animation:none!important;transition:none!important}}'
+  ].join('\n');
+
+  var el = document.createElement('style');
+  el.id = ID;
+  el.textContent = css;
+  (document.head || document.documentElement).appendChild(el);
+  window.V18UiCraft = { version: '1.18', styleId: ID };
+})();
+</script>
+<!-- V11_PLUGIN:v18-ui-craft.js:END -->
+
 
 <!-- V11_PLUGIN:v12-stable-runtime.js:START -->
 <script>
@@ -59182,8 +59438,8 @@ html[data-theme="dark"] .v32-s-chip {
   'use strict';
   if (window.TCDD && window.TCDD.__stableV1) return;
 
-  var VERSION = '1.17.0-stable';
-  var BUILD = '2026-12-24 · v1.17 (Tra cứu chạm tên mở Popup dinh dưỡng trước · nút Xem chi tiết · nút Tìm Google mở ảnh Google udm=2 trong ứng dụng)';
+  var VERSION = '1.18.0-stable';
+  var BUILD = '2026-12-24 · v1.18 (Nâng cấp UI tổng thể: Bottom Sheet Popup Dinh dưỡng + 4 nút hành động + Macro đa sắc · Obsidian Dark & Crisp Light · Toast kính mờ)';
   var regPlugins = [];
 
   function readManifest() {
@@ -59283,7 +59539,7 @@ html[data-theme="dark"] .v32-s-chip {
   function buildAiBlueprint() {
     var mf = readManifest() || {};
     var lines = [
-      '# TCDD STABLE v1.17 — BẢN ĐỒ KIẾN TRÚC & HƯỚNG DẪN BẢO TRÌ',
+      '# TCDD STABLE v1.18 — BẢN ĐỒ KIẾN TRÚC & HƯỚNG DẪN BẢO TRÌ',
       '- Phiên bản: ' + (mf.version || VERSION) + ' (' + (mf.build || BUILD) + ')',
       '- Tổng số plugin: ' + (mf.pluginCount || 55) + ' (đóng gói trong 1 file HTML độc lập)',
       '',
@@ -59344,13 +59600,13 @@ html[data-theme="dark"] .v32-s-chip {
     if (!mf) return;
     try {
       if (typeof downloadJson === 'function') {
-        downloadJson('tcdd-manifest-v1.17.json', mf);
+        downloadJson('tcdd-manifest-v1.18.json', mf);
         return;
       }
       var blob = new Blob([JSON.stringify(mf, null, 2)], { type: 'application/json;charset=utf-8' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
-      a.href = url; a.download = 'tcdd-manifest-v1.17.json';
+      a.href = url; a.download = 'tcdd-manifest-v1.18.json';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     } catch (e) {}
@@ -59387,7 +59643,7 @@ html[data-theme="dark"] .v32-s-chip {
       box.innerHTML =
         '<div class="v12-m-hd">' +
           '<span style="font-size:13.5px;font-weight:800;">Phiên bản Ổn định &amp; Bảo trì</span>' +
-          '<span class="v12-m-badge">● v1.17 Stable</span>' +
+          '<span class="v12-m-badge">● v1.18 Stable</span>' +
         '</div>' +
         '<div class="v12-m-meta">Đóng gói 1 file · <b>' + pCount + ' module</b> · Bộ nhớ cài đặt: ~' + ls.kb + ' KB (' + ls.keys + ' khóa). Khi cần nhờ AI nâng cấp thêm tính năng sau này, bấm <b>Copy Bản đồ Code</b> để tiết kiệm token và gắn đúng chuẩn.</div>' +
         '<div class="v12-m-btns">' +
